@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon Planner 2027 — Bilans & rétrospectives</title>
+<style>
+:root{--wine:#682033;--wine2:#8b354b;--cream:#f7f0e5;--paper:#fffaf1;--ink:#392b2b;--muted:#8a7770;--pink:#ead2d0;--line:#e6d8c8;--gold:#c5a36b}
+*{box-sizing:border-box}body{margin:0;background:#eee4d8;color:var(--ink);font-family:Georgia,'Times New Roman',serif;padding:22px}
+.wrap{max-width:1080px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;color:var(--wine)}
+.brand{font:italic 14px Georgia;letter-spacing:2px;text-transform:uppercase}.back{border:1px solid #cbb8a8;background:#fff9ef;border-radius:20px;padding:9px 14px;color:var(--wine);cursor:pointer}
+.hero{background:var(--wine);color:#fff7ed;border-radius:25px;padding:28px 30px;position:relative;overflow:hidden;box-shadow:0 10px 24px #4c26301c}
+.hero:after{content:'✦';position:absolute;right:35px;top:8px;font-size:90px;color:#ffffff20}.eyebrow{font:12px Arial;letter-spacing:3px;text-transform:uppercase;color:#e9c9b9}
+h1{font-size:clamp(30px,5vw,48px);font-weight:normal;font-style:italic;margin:9px 0}.hero p{max-width:620px;line-height:1.55;margin:0;color:#f1dfd4}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0}.toolbar label{font:12px Arial;text-transform:uppercase;letter-spacing:1px;color:var(--wine)}
+select,button,input,textarea{font:inherit}select{border:1px solid var(--line);border-radius:12px;background:#fffaf3;padding:10px;color:var(--wine)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.paper{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 5px 15px #583b3010;position:relative}
+.paper h2{font-size:22px;font-style:italic;font-weight:normal;color:var(--wine);margin:0 0 6px}.sub{font:12px Arial;color:var(--muted);margin:0 0 15px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{background:#f8f0e7;border-radius:13px;padding:12px;border:1px dashed #ddcbbb}.field.wide{grid-column:1/-1}.field label{display:block;color:var(--wine);font:11px Arial;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+textarea{width:100%;min-height:84px;resize:vertical;border:0;background:transparent;outline:0;color:var(--ink);line-height:1.45}textarea::placeholder{color:#b4a49a}
+.victories{display:flex;gap:8px;margin-top:12px}.victories input{min-width:0;flex:1;border:1px solid var(--line);background:#fffaf3;border-radius:11px;padding:10px}.btn{border:0;background:var(--wine);color:#fff8ee;padding:10px 14px;border-radius:12px;cursor:pointer}.btn.soft{background:#eadbd0;color:var(--wine)}.list{padding:0;margin:12px 0 0;list-style:none}.list li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eee2d5;font-size:14px}.list li span{flex:1}.list button{border:0;background:none;color:#9a6d70;cursor:pointer;font-size:17px}
+.side{display:grid;gap:18px}.quote{background:#ead7d0;border-radius:18px;padding:19px;color:var(--wine);font-style:italic;font-size:18px;line-height:1.4;transform:rotate(1deg)}.quote small{display:block;font:11px Arial;letter-spacing:1px;margin-top:12px;text-transform:uppercase}
+.memories{display:flex;gap:12px;flex-wrap:wrap}.photo{width:112px;background:white;padding:8px 8px 22px;box-shadow:0 4px 12px #4b30201c;transform:rotate(-2deg);position:relative}.photo:nth-child(even){transform:rotate(2deg)}.photo img{width:100%;height:90px;object-fit:cover;background:#eee}.photo button{position:absolute;right:3px;top:2px;border:0;background:#fff9;color:var(--wine);cursor:pointer}.photo p{font:11px Arial;text-align:center;margin:6px 0 0;color:var(--wine)}
+.upload{display:inline-block;margin-top:10px}.upload input{display:none}.upload span{display:inline-block;background:#f0e4d8;color:var(--wine);padding:9px 12px;border-radius:11px;cursor:pointer;font:12px Arial}
+.year{margin-top:18px;background:#fffaf1;border:1px solid var(--line);border-radius:20px;padding:20px}.yearhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.yearhead h2{font-style:italic;color:var(--wine);font-weight:normal;margin:0}.stamp{font:11px Arial;letter-spacing:2px;color:#fff;background:var(--wine2);padding:7px 10px;transform:rotate(-3deg)}
+.footer{text-align:center;color:#967f76;font:12px Arial;margin:20px 0 5px}
+@media(max-width:760px){body{padding:12px}.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.hero{padding:23px}.yearhead{align-items:flex-start;flex-direction:column}}
+
+/* UNIVERS VISUEL — carnet éditorial vivant */
+:root{--wine:#702238;--wine2:#963f55;--cocoa:#493027;--brown:#76503e;--caramel:#bd8b62;--cream:#f8f0e6;--paper:#fffdf8;--dust:#dfc5bd;--ink:#392b2a}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% 8%,#fff9f0 0,transparent 28%),radial-gradient(ellipse at 90% 82%,#d9b8a8 0,transparent 30%),linear-gradient(135deg,#e7d8cb,#f4e9dc 48%,#ddc9bb)!important;color:var(--ink)!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:radial-gradient(#9b735f .55px,transparent .55px);background-size:7px 7px}
+body>*{position:relative;z-index:1}
+h1,h2,h3{color:var(--wine)!important;text-shadow:0 1px 0 #fff8}
+button,a,.card,.panel,.box,.tile,.section,.paper,.item{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+button,a{cursor:pointer}
+button:hover,a:hover{filter:saturate(1.13);transform:translateY(-2px)}
+button:active,a:active{transform:translateY(1px) scale(.985)}
+input,textarea,select{border:1px solid #d9c0b3!important;border-radius:12px!important;background:linear-gradient(145deg,#fffefa,#f8eee5)!important;color:#493027!important;box-shadow:inset 0 2px 4px #4930270b,0 1px 0 white!important;padding:11px!important}
+input:focus,textarea:focus,select:focus{outline:3px solid #963f5528!important;box-shadow:0 0 0 5px #963f5512!important}
+button{border-radius:13px!important}
+a{color:var(--wine)!important}
+.card,.panel,.box,.tile,.section,.paper,.item,.module,.feature,.goal,.recipe,.activity,.entry{
+ background:linear-gradient(145deg,#fffefa 0%,#fffaf3 55%,#f2e5da 100%)!important;
+ border:1px solid #dfc9bd!important;border-radius:17px 5px 17px 7px!important;
+ box-shadow:0 2px 3px #4930270a,0 10px 20px #49302713,0 22px 38px #4930270b,inset 0 1px white!important;
+}
+.card:hover,.panel:hover,.tile:hover,.module:hover,.feature:hover{transform:translateY(-4px) rotate(-.15deg);box-shadow:0 5px 8px #49302712,0 17px 28px #49302720!important}
+header,.top,.hero,.hero-copy{position:relative}
+.hero{overflow:hidden;border-radius:24px!important;box-shadow:0 8px 18px #49302719,0 24px 48px #49302718!important}
+.hero:after{content:"✧  ♡  ✿";position:absolute;right:22px;bottom:15px;color:#fff4e8;font-size:18px;letter-spacing:7px;text-shadow:0 2px 7px #392b2a88;pointer-events:none}
+img{filter:saturate(1.07) contrast(1.04)}
+img:not([src=""]){border-radius:13px}
+.planner-nav{
+ position:sticky;top:8px;z-index:50;margin:10px auto 18px;max-width:1380px;padding:9px 12px;
+ display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;
+ background:linear-gradient(135deg,#fffdf8ed,#f0e0d5ed);
+ border:1px solid #d8bcae;border-radius:18px;
+ box-shadow:0 5px 12px #49302714,0 14px 28px #49302713,inset 0 1px white;
+ backdrop-filter:blur(12px)
+}
+.planner-nav a{flex:0 0 auto;text-decoration:none!important;padding:9px 12px;border-radius:12px;font:12px/1.2 Georgia,serif;color:#57382f!important;display:flex;align-items:center;gap:6px}
+.planner-nav a:hover,.planner-nav a.current{background:linear-gradient(135deg,#702238,#8c354c);color:#fff!important;box-shadow:0 4px 10px #70223840}
+.planner-nav a span{font-size:16px}
+.planner-ornament{height:13px;margin:12px 0 18px;background:repeating-linear-gradient(90deg,transparent 0 7px,#b98d91 7px 8px,transparent 8px 14px);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);opacity:.7}
+.planner-tip{display:flex;align-items:center;gap:10px;padding:12px 15px;margin:14px 0;background:linear-gradient(120deg,#f3e5dc,#fffaf4);border:1px dashed #caa99b;border-left:4px solid var(--wine);border-radius:4px 14px 14px 4px;box-shadow:0 5px 12px #4930270d;font-size:13px;color:#674c43}
+.planner-tip b{color:var(--wine)}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+body.planner-ready main,body.planner-ready .page,body.planner-ready .wrap{animation:riseIn .55s ease both}
+.planner-nav a:first-child span{animation:softFloat 3s ease-in-out infinite}
+@media(max-width:700px){.planner-nav{margin:7px;padding:7px;gap:3px}.planner-nav a{padding:9px;font-size:11px}.planner-nav a span{font-size:15px}.planner-tip{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><nav class="planner-nav" aria-label="Navigation du planner"><a href="accueil.html" data-nav="accueil.html"><span>⌂</span>Accueil</a> <a href="organisation.html" data-nav="organisation.html"><span>▦</span>Organisation</a> <a href="sport-activites.html" data-nav="sport-activites.html"><span>✿</span>Activités</a> <a href="etudes-avenir.html" data-nav="etudes-avenir.html"><span>✎</span>Études</a> <a href="lifestyle-selfcare.html" data-nav="lifestyle-selfcare.html"><span>♡</span>Lifestyle</a> <a href="repas-recettes.html" data-nav="repas-recettes.html"><span>♨</span>Repas</a> <a href="suivi-medical.html" data-nav="suivi-medical.html"><span>✧</span>Santé</a> <a href="objectifs-projets.html" data-nav="objectifs-projets.html"><span>◎</span>Projets</a> <a href="bilans-retrospectives.html" data-nav="bilans-retrospectives.html"><span>▤</span>Bilans</a> <a href="vision-board.html" data-nav="vision-board.html"><span>▧</span>Vision board</a></nav><div class="planner-ornament" aria-hidden="true"></div><main class="wrap">
+<div class="top"><div class="brand">Carnet personnel · 2027</div><button class="back" onclick="window.history.back()">← Retour</button></div>
+<section class="hero"><div class="eyebrow">09 · Prendre un instant pour soi</div><h1>Bilans & rétrospectives</h1><p>Les petits moments, les progrès qu’on oublie parfois de remarquer, les souvenirs à garder… Une page douce pour refermer chaque mois et regarder l’année prendre forme.</p></section>
+<div class="toolbar"><label for="month">Mon bilan de</label><select id="month"></select><span id="saved" style="font:12px Arial;color:#8a7770">Tes notes se sauvegardent automatiquement sur cet appareil.</span></div>
+<div class="grid">
+<section class="paper"><h2>Mon petit bilan du mois</h2><p class="sub">Quelques lignes suffisent. Pas besoin de tout raconter.</p>
+<div class="fields">
+<div class="field"><label>Le moment que je veux garder</label><textarea data-key="moment" placeholder="Un souvenir, une journée, un instant…"></textarea></div>
+<div class="field"><label>Ma petite fierté</label><textarea data-key="pride" placeholder="Quelque chose que j’ai réussi ou osé…"></textarea></div>
+<div class="field"><label>Ce que j’ai découvert</label><textarea data-key="learned" placeholder="Une idée, une expérience, une leçon…"></textarea></div>
+<div class="field"><label>Ce qui m’a fait du bien</label><textarea data-key="good" placeholder="Une personne, une activité, une habitude…"></textarea></div>
+<div class="field wide"><label>Ce que j’aimerais emporter dans le mois prochain</label><textarea data-key="next" placeholder="Une envie, une intention, un petit changement…"></textarea></div>
+</div>
+<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:15px"><h2>Mes petites victoires</h2><p class="sub">Ajoute tout ce qui mérite d’être célébré, même les petites choses.</p><div class="victories"><input id="victoryInput" placeholder="Une petite victoire…"><button class="btn" onclick="addVictory()">Ajouter +</button></div><ul class="list" id="victoryList"></ul></div>
+</section>
+<aside class="side">
+<div class="paper"><h2>Les images du mois</h2><p class="sub">Quelques photos pour te souvenir de l’ambiance.</p><div class="memories" id="memories"></div><label class="upload"><input id="photos" type="file" accept="image/*" multiple><span>＋ Ajouter des photos</span></label></div>
+<div class="quote">« Il y a des mois qui changent tout, et d’autres qui nous apprennent à apprécier les petits riens. »<small>Une pensée à garder</small></div>
+<div class="paper"><h2>La couleur de mon mois</h2><p class="sub">Si ce mois était une ambiance, ce serait…</p><textarea data-key="vibe" placeholder="Une couleur, une chanson, une saison, trois mots…"></textarea></div>
+</aside></div>
+<section class="year"><div class="yearhead"><h2>Quelques pages de mon année 2027</h2><span class="stamp">À RELIRE EN DÉCEMBRE</span></div><p class="sub" style="margin-top:10px">Les moments marquants que tu voudras retrouver à la fin de l’année.</p><div class="fields"><div class="field"><label>Un souvenir marquant</label><textarea id="yearMemory" placeholder="Le souvenir qui restera…"></textarea></div><div class="field"><label>Ce dont je suis fière</label><textarea id="yearProud" placeholder="Mes avancées, mes efforts, mes découvertes…"></textarea></div><div class="field wide"><label>Une phrase pour mon moi de décembre</label><textarea id="yearNote" placeholder="Un petit mot à relire à la fin de l’année…"></textarea></div></div></section>
+<div class="footer">Fait avec douceur · Mon Planner 2027</div></main>
+<script>
+const months=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const sel=document.getElementById('month');months.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=m;sel.append(o)});sel.value=new Date().getFullYear()===2027?new Date().getMonth():0;
+let current=+sel.value;const key=()=>`planner27-review-${current}`;let data={};
+function load(){try{data=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){data={}}document.querySelectorAll('[data-key]').forEach(el=>el.value=data[el.dataset.key]||'');renderVictories();renderPhotos()}
+function save(){document.querySelectorAll('[data-key]').forEach(el=>data[el.dataset.key]=el.value);localStorage.setItem(key(),JSON.stringify(data));document.getElementById('saved').textContent='Enregistré ✓'}
+document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',save));
+sel.addEventListener('change',()=>{current=+sel.value;load()});
+function addVictory(){let v=document.getElementById('victoryInput').value.trim();if(!v)return;data.victories=data.victories||[];data.victories.push(v);document.getElementById('victoryInput').value='';save();renderVictories()}
+function renderVictories(){let ul=document.getElementById('victoryList');ul.innerHTML='';(data.victories||[]).forEach((v,i)=>{let li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent='✦ '+v;b.textContent='×';b.onclick=()=>{data.victories.splice(i,1);save();renderVictories()};li.append(s,b);ul.append(li)})}
+function renderPhotos(){let box=document.getElementById('memories');box.innerHTML='';(data.photos||[]).forEach((src,i)=>{let d=document.createElement('div');d.className='photo';let im=document.createElement('img');im.src=src;let b=document.createElement('button');b.textContent='×';b.onclick=()=>{data.photos.splice(i,1);save();renderPhotos()};let p=document.createElement('p');p.textContent='souvenir';d.append(im,b,p);box.append(d)})}
+document.getElementById('photos').addEventListener('change',async e=>{data.photos=data.photos||[];for(const f of e.target.files){if(data.photos.length>=8)break;const src=await new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});data.photos.push(src)}save();renderPhotos();e.target.value=''});
+['yearMemory','yearProud','yearNote'].forEach(id=>{let el=document.getElementById(id);el.value=localStorage.getItem('planner27-'+id)||'';el.addEventListener('input',()=>localStorage.setItem('planner27-'+id,el.value))});
+load();
+</script>
+<script>
+document.body.classList.add('planner-ready');
+(function(){
+ const here=location.pathname.split('/').pop()||'index.html';
+ document.querySelectorAll('.planner-nav a').forEach(a=>{
+  const target=a.getAttribute('data-nav');
+  if((here==='index.html'&&target==='accueil.html')||here===target)a.classList.add('current');
+  a.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+   e.preventDefault();document.body.style.transition='opacity .16s ease,transform .16s ease';
+   document.body.style.opacity='.45';document.body.style.transform='translateY(4px)';
+   setTimeout(()=>location.href=a.href,150);
+  });
+ });
+ document.querySelectorAll('button').forEach(b=>{
+  if(!b.getAttribute('aria-label')&&!b.title&&b.textContent.trim().length<3)b.title='Appuie ici';
+ });
+})();
+</script>
+</body></html>

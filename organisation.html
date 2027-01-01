@@ -1,0 +1,312 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Organisation — Planner 2027</title>
+<style>
+:root{--wine:#76283a;--wine2:#984b5b;--cream:#fbf8f2;--paper:#fffdf9;--line:#e4d2c8;--ink:#463338;--muted:#8b7774;--pink:#fff4f1;--sand:#fff9ed}
+*{box-sizing:border-box}body{margin:0;background:#eee6de;color:var(--ink);font-family:Georgia,serif}.app{max-width:1450px;margin:auto;min-height:100vh;display:grid;grid-template-columns:225px 1fr;background:var(--cream)}aside{background:#fffaf6;border-right:1px solid var(--line);padding:20px 14px}.brand{text-align:center;color:var(--wine);font-size:23px;padding:8px 0 18px;border-bottom:1px dashed var(--line)}.brand small{display:block;color:var(--muted);font-size:12px;font-style:italic;margin-top:6px}nav{display:grid;gap:5px;margin-top:17px}nav button{border:0;border-radius:13px;background:transparent;text-align:left;padding:10px;color:#59464a;font:14px Georgia}nav button span{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#f2e3df;color:var(--wine);margin-right:7px}nav button.active{background:#f0deda;color:var(--wine)}main{padding:25px 28px;background:radial-gradient(ellipse at 70% 0%,white,transparent 45%),var(--cream)}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}h1{font-size:39px;font-weight:normal;color:var(--wine);margin:0}header p{font-style:italic;color:var(--muted);margin:5px 0}.date{background:white;border:1px solid var(--line);border-radius:20px;padding:9px 13px;color:var(--muted);font-size:13px}.tabs{display:flex;gap:7px;margin:12px 0 17px;flex-wrap:wrap}.tabs button,.action{border:1px solid #d9bfc0;background:white;color:var(--wine);border-radius:22px;padding:9px 15px;font:14px Georgia;cursor:pointer}.tabs button.active,.action.primary{background:var(--wine);color:white;border-color:var(--wine)}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}.paper{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 6px 17px #68453b0c}.paper:before{content:"";position:absolute;top:-7px;left:43%;width:58px;height:15px;background:#d9b8a8aa;transform:rotate(-3deg)}h2{font-size:20px;font-weight:normal;color:var(--wine);margin:0 0 12px}.calendar-head{display:flex;justify-content:space-between;align-items:center}.calendar-head button{border:0;background:#f4e8e4;color:var(--wine);border-radius:8px;padding:6px 10px;cursor:pointer}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calendar b{font:11px Arial;color:var(--muted);padding:8px 0}.calendar button{border:0;background:transparent;border-radius:10px;padding:10px 0;color:var(--ink);cursor:pointer;font:14px Georgia;min-height:39px}.calendar button:hover{background:#f4e8e4}.calendar button.today{background:var(--wine);color:white}.calendar button.has{box-shadow:inset 0 -3px #c28d86}.calendar button.selected{outline:2px solid #c9a1a0}.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font:12px Arial}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wine);margin-right:4px}.event{padding:10px;border-radius:12px;background:#f8eeeb;margin:7px 0;font-size:14px;border-left:4px solid var(--wine)}.event small{display:block;color:var(--muted);margin-top:4px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formgrid input,.formgrid select,.formgrid textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:white;padding:9px;font:13px Arial;color:var(--ink)}.formgrid textarea{grid-column:span 2;min-height:55px;resize:vertical}.full{grid-column:span 2}.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.task{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eadfd8;font-size:14px}.task input{accent-color:var(--wine)}.task.done{text-decoration:line-through;color:#9e908a}.meter{height:8px;background:#eee1da;border-radius:8px;margin:10px 0}.meter i{display:block;height:100%;background:var(--wine);border-radius:8px;width:0}.small{font:12px Arial;color:var(--muted);margin-top:10px}.list{margin-top:15px}.empty{color:var(--muted);font-style:italic;font-size:14px;padding:8px 0}.rightcol{display:grid;gap:16px}.task-add{display:flex;gap:7px}.task-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px}.task-add button{border:0;background:var(--wine);color:white;border-radius:10px;padding:8px 13px}.viewhint{font:12px Arial;color:var(--muted);margin-top:10px}
+@media(max-width:850px){.app{display:block}aside{padding:8px 10px;border:0;border-bottom:1px solid var(--line)}.brand{display:none}nav{display:flex;overflow:auto;margin:0}nav button{white-space:nowrap;font-size:12px;padding:6px}main{padding:17px 13px}.layout{grid-template-columns:1fr}}
+@media(max-width:520px){h1{font-size:31px}.date{display:none}.paper{padding:13px}.calendar button{padding:8px 0}}
+
+/* Direction artistique magazine + carnet */
+:root{--wine:#682033;--wine2:#91485a;--cream:#f6f0e8;--paper:#fffdf9;--line:#e6d9ce;--ink:#34292a;--muted:#887775;--pink:#ead7d4}
+body{background:#e9dfd5;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.app{max-width:1450px;grid-template-columns:215px 1fr;background:var(--cream)}
+aside{background:#fffdf9;border-right:1px solid var(--line);padding:22px 14px}
+.brand{font-style:italic;color:var(--wine);font-size:22px;border-bottom:1px solid var(--line)}
+.brand small{font:10px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+nav button{border-radius:8px;padding:11px 10px;font:13px Georgia;color:#665254}
+nav button span{background:#f0e2dc;color:var(--wine)}
+nav button.active{background:#682033;color:#fff}
+nav button.active span{background:#fff3ed;color:var(--wine)}
+main{padding:clamp(20px,4vw,48px);background:radial-gradient(ellipse at 75% 0%,#fffdf9 0,transparent 42%),var(--cream)}
+header{align-items:flex-end;margin-bottom:22px;gap:15px}
+h1{font-size:clamp(36px,5vw,58px);letter-spacing:-1.5px;color:var(--wine)}
+header p{font-size:15px;line-height:1.6;color:var(--muted);max-width:520px}
+.date{border-radius:3px;background:#fffdf9;border-color:var(--line);font:10px Arial;letter-spacing:1px;text-transform:uppercase}
+.tabs button,.action{border-radius:4px;padding:10px 15px;font-family:Georgia;transition:.2s}
+.tabs button.active,.action.primary{background:var(--wine);border-color:var(--wine)}
+.layout{gap:18px}
+.paper{border:1px solid var(--line);border-radius:3px 18px 4px 16px;background:var(--paper);box-shadow:0 12px 30px #4b29300b;padding:clamp(16px,2vw,24px)}
+.paper:before{display:none}
+.paper:nth-child(2){border-radius:18px 4px 16px 3px;background:#f2e7df}
+h2{font-size:23px;color:var(--wine);letter-spacing:-.4px}
+.calendar-head button{border-radius:50%;background:#f0e2dc;color:var(--wine)}
+#cal button{border-radius:10px}
+#cal button.selected{background:var(--wine);color:#fff}
+#cal button.has:not(.selected){background:#ead7d4;color:var(--wine)}
+.event{border-radius:3px 12px 3px 12px;background:#fffaf6}
+input,textarea,select{border:1px solid #e4d2c8;border-radius:8px;background:#fffdf9;color:var(--ink);padding:11px;font:14px Georgia}
+.action{cursor:pointer}
+.viewhint{background:#efe2dc;border-left:3px solid var(--wine);padding:14px 17px;border-radius:0 12px 12px 0;color:#745e5b;font-size:13px;line-height:1.6;margin-top:18px}
+.small{color:var(--muted)}
+@media(max-width:850px){.app{display:block}aside{padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{text-align:left;padding:5px 8px 10px}nav{display:flex;overflow-x:auto;gap:5px;margin-top:8px;padding-bottom:4px}nav button{white-space:nowrap;flex:0 0 auto;font-size:12px}.layout{grid-template-columns:1fr}main{padding:22px 15px}header{align-items:flex-start;flex-direction:column}h1{font-size:39px}}
+
+/* Relief & profondeur : papier en couches, ombres douces et lumière */
+body{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.82),transparent 30%),
+  radial-gradient(ellipse at 92% 78%,rgba(104,32,51,.10),transparent 32%),
+  linear-gradient(135deg,#e9ded4 0%,#f2e9e0 48%,#e5d8ce 100%);
+}
+.app{
+ background:linear-gradient(115deg,#fbf7f0 0%,#f8f1e8 52%,#f4eae1 100%);
+ box-shadow:0 0 0 1px rgba(89,52,47,.08),0 28px 75px rgba(54,29,30,.19);
+}
+aside{
+ background:linear-gradient(160deg,#fffdfa 0%,#f8eee7 100%);
+ box-shadow:inset -10px 0 22px rgba(82,43,43,.035),8px 0 24px rgba(72,40,39,.045);
+ position:relative;z-index:2;
+}
+.brand{ text-shadow:0 1px 0 #fff; }
+nav button{
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+nav button:hover{transform:translateX(3px);background:#f4e8e1;box-shadow:0 4px 10px rgba(81,42,45,.08)}
+nav button.active{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 5px 12px rgba(104,32,51,.13)}
+main{
+ position:relative;
+ background:
+  radial-gradient(ellipse at 74% 0%,rgba(255,255,255,.98),transparent 42%),
+  radial-gradient(ellipse at 4% 92%,rgba(225,201,190,.22),transparent 34%),
+  transparent;
+}
+header{position:relative}
+h1{text-shadow:0 2px 0 rgba(255,255,255,.9),0 5px 14px rgba(104,32,51,.09)}
+.date{
+ box-shadow:0 5px 12px rgba(75,42,39,.08),inset 0 1px 0 #fff;
+ background:linear-gradient(145deg,#fff 0%,#f7eee8 100%);
+}
+.paper{
+ isolation:isolate;
+ background:linear-gradient(145deg,#fffefa 0%,#fffdf9 56%,#f8f0e9 100%);
+ border:1px solid rgba(220,198,185,.9);
+ border-radius:5px 19px 7px 17px;
+ box-shadow:
+  0 2px 3px rgba(73,39,37,.04),
+  0 10px 18px rgba(73,39,37,.09),
+  0 22px 42px rgba(73,39,37,.075),
+  inset 0 1px 0 rgba(255,255,255,.98);
+ transform:translateY(0);
+ transition:transform .22s ease,box-shadow .22s ease;
+}
+.paper:after{
+ content:"";position:absolute;z-index:-1;
+ left:7px;right:7px;bottom:-7px;height:13px;
+ background:#d8c5b8;border-radius:0 0 8px 8px;
+ filter:blur(1px);opacity:.48;
+}
+.paper:hover{
+ transform:translateY(-3px) rotate(-.12deg);
+ box-shadow:0 4px 7px rgba(73,39,37,.05),0 16px 27px rgba(73,39,37,.12),0 29px 48px rgba(73,39,37,.08),inset 0 1px 0 #fff;
+}
+.paper:before{
+ top:-8px;left:calc(50% - 34px);width:68px;height:17px;
+ background:linear-gradient(180deg,rgba(230,207,191,.82),rgba(213,181,164,.58));
+ box-shadow:0 2px 4px rgba(78,48,42,.08);
+ border:1px solid rgba(255,255,255,.35);
+ filter:drop-shadow(0 2px 2px rgba(60,35,34,.10));
+}
+.paper:nth-child(2){background:linear-gradient(145deg,#f8eee8 0%,#f2e4dc 100%);box-shadow:0 3px 4px #4b29200b,0 13px 27px #4b292019,inset 0 1px #fff}
+h2{text-shadow:0 1px 0 #fff}
+.tabs button,.action{
+ box-shadow:0 3px 7px rgba(75,42,39,.07),inset 0 1px 0 #fff;
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+.tabs button:hover,.action:hover{transform:translateY(-2px);box-shadow:0 7px 13px rgba(75,42,39,.12),inset 0 1px 0 #fff}
+.tabs button.active,.action.primary{box-shadow:0 5px 13px rgba(104,32,51,.22),inset 0 1px 0 rgba(255,255,255,.18)}
+.event{
+ background:linear-gradient(135deg,#fffaf7,#f3e5df);
+ box-shadow:0 3px 9px rgba(85,44,43,.07),inset 0 1px 0 #fff;
+ border:1px solid rgba(226,207,197,.7);
+ border-left:4px solid var(--wine);
+}
+.calendar button{transition:transform .15s,box-shadow .15s,background .15s}
+.calendar button:hover{transform:translateY(-2px);box-shadow:0 5px 9px rgba(80,43,44,.12)}
+.calendar button.today{box-shadow:0 4px 9px rgba(104,32,51,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+.calendar button.selected{box-shadow:0 3px 9px rgba(104,32,51,.14),inset 0 1px 0 #fff}
+input,textarea,select{box-shadow:inset 0 2px 4px rgba(76,45,41,.035),0 1px 0 #fff}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(104,32,51,.20);box-shadow:0 0 0 4px rgba(104,32,51,.07),inset 0 1px 2px rgba(76,45,41,.04)}
+.meter{box-shadow:inset 0 2px 4px rgba(74,43,39,.10);overflow:hidden}
+.meter i{box-shadow:0 1px 4px rgba(104,32,51,.25),inset 0 1px rgba(255,255,255,.25)}
+.task{transition:background .15s;padding-left:7px;padding-right:7px;border-radius:7px}
+.task:hover{background:#f7eee8}
+@media(max-width:850px){
+ .app{box-shadow:0 12px 35px rgba(54,29,30,.14)}
+ .paper{box-shadow:0 2px 3px #4b29200b,0 10px 23px #4b29201c,inset 0 1px 0 #fff}
+ .paper:hover{transform:none}
+}
+
+/* Petits détails délicats + repères pratiques */
+.brand{position:relative;padding-bottom:22px}
+.brand:after{
+ content:"";display:block;height:8px;margin:14px 12px 0;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 5px,#b98d91 5px 6px,transparent 6px 11px),
+ radial-gradient(circle at 5px 4px,#b98d91 0 2px,transparent 2.5px);
+ opacity:.7;
+}
+main:before{
+ content:"";position:absolute;pointer-events:none;top:15px;right:25px;width:104px;height:104px;
+ border:1px solid rgba(137,83,91,.12);border-radius:50%;
+ box-shadow:0 0 0 7px rgba(255,255,255,.16),0 0 0 8px rgba(137,83,91,.07);
+}
+header:after{
+ content:"✧  ✿  ✧";position:absolute;right:8px;top:52px;
+ color:#b98b8e;letter-spacing:7px;font-size:15px;opacity:.8;
+}
+.paper{overflow:visible}
+.paper h2:after{content:"  ✧";font-size:13px;color:#bd9291;vertical-align:middle}
+.calendar-head{padding-bottom:10px;border-bottom:1px dashed #d9c2b8;margin-bottom:8px}
+.calendar-head h2:after{content:"";display:block;width:52px;height:2px;margin-top:6px;background:linear-gradient(90deg,#8b354b,transparent)}
+.legend{padding:9px 11px;background:rgba(238,222,214,.42);border-radius:9px}
+.dot{box-shadow:0 0 0 3px rgba(118,40,58,.12)}
+.task-add button{
+ min-width:39px;border:1px solid #d8bdb6;border-radius:10px;
+ background:linear-gradient(145deg,#fff,#ead9d3);color:#76283a;
+ box-shadow:0 3px 7px rgba(75,42,39,.10);font-size:18px;cursor:pointer
+}
+.task-add button:active,.action:active,.calendar-head button:active{transform:translateY(1px)}
+.small:before{content:"♡  ";color:#a46b77}
+.viewhint{position:relative;padding:15px 18px 15px 45px;background:linear-gradient(120deg,#f3e7df,#fffaf5);border:1px dashed #d6bdb2;border-left:3px solid #76283a;box-shadow:0 5px 12px rgba(75,42,39,.06)}
+.viewhint:before{content:"✎";position:absolute;left:15px;top:12px;color:#8b354b;font-size:19px}
+#tasks:empty:after{content:"Une petite tâche à la fois…";display:block;padding:9px 2px;color:#a18d87;font-style:italic;font-size:13px}
+#events.empty{padding:15px 12px;background:linear-gradient(135deg,#faf2ed,#fffdfa);border:1px dashed #dec9bf;border-radius:10px}
+.event{position:relative}
+.event:after{content:"";position:absolute;right:9px;top:9px;width:7px;height:7px;border-radius:50%;background:#c89a91;box-shadow:0 0 0 3px #c89a9122}
+@media(max-width:850px){
+ main:before{width:62px;height:62px;right:12px;top:12px}
+ header:after{display:none}
+ .brand:after{margin-top:8px}
+}
+#today{border:1px solid #dec8bd;background:linear-gradient(145deg,#fff,#f1e3dc);color:#76283a;border-radius:20px;padding:7px 10px;font:12px Georgia;cursor:pointer;box-shadow:0 3px 7px rgba(75,42,39,.08)}
+/* Petits détails délicats + repères pratiques */
+.brand{position:relative;padding-bottom:22px}
+.brand:after{
+ content:"";display:block;height:8px;margin:14px 12px 0;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 5px,#b98d91 5px 6px,transparent 6px 11px),
+ radial-gradient(circle at 5px 4px,#b98d91 0 2px,transparent 2.5px);
+ opacity:.7;
+}
+main:before{
+ content:"";position:absolute;pointer-events:none;top:15px;right:25px;width:104px;height:104px;
+ border:1px solid rgba(137,83,91,.12);border-radius:50%;
+ box-shadow:0 0 0 7px rgba(255,255,255,.16),0 0 0 8px rgba(137,83,91,.07);
+}
+header:after{
+ content:"✧  ✿  ✧";position:absolute;right:8px;top:52px;
+ color:#b98b8e;letter-spacing:7px;font-size:15px;opacity:.8;
+}
+.paper{overflow:visible}
+.paper h2:after{content:"  ✧";font-size:13px;color:#bd9291;vertical-align:middle}
+.calendar-head{padding-bottom:10px;border-bottom:1px dashed #d9c2b8;margin-bottom:8px}
+.calendar-head h2:after{content:"";display:block;width:52px;height:2px;margin-top:6px;background:linear-gradient(90deg,#8b354b,transparent)}
+.legend{padding:9px 11px;background:rgba(238,222,214,.42);border-radius:9px}
+.dot{box-shadow:0 0 0 3px rgba(118,40,58,.12)}
+.task-add button{
+ min-width:39px;border:1px solid #d8bdb6;border-radius:10px;
+ background:linear-gradient(145deg,#fff,#ead9d3);color:#76283a;
+ box-shadow:0 3px 7px rgba(75,42,39,.10);font-size:18px;cursor:pointer
+}
+.task-add button:active,.action:active,.calendar-head button:active{transform:translateY(1px)}
+.small:before{content:"♡  ";color:#a46b77}
+.viewhint{position:relative;padding:15px 18px 15px 45px;background:linear-gradient(120deg,#f3e7df,#fffaf5);border:1px dashed #d6bdb2;border-left:3px solid #76283a;box-shadow:0 5px 12px rgba(75,42,39,.06)}
+.viewhint:before{content:"✎";position:absolute;left:15px;top:12px;color:#8b354b;font-size:19px}
+#tasks:empty:after{content:"Une petite tâche à la fois…";display:block;padding:9px 2px;color:#a18d87;font-style:italic;font-size:13px}
+#events.empty{padding:15px 12px;background:linear-gradient(135deg,#faf2ed,#fffdfa);border:1px dashed #dec9bf;border-radius:10px}
+.event{position:relative}
+.event:after{content:"";position:absolute;right:9px;top:9px;width:7px;height:7px;border-radius:50%;background:#c89a91;box-shadow:0 0 0 3px #c89a9122}
+@media(max-width:850px){
+ main:before{width:62px;height:62px;right:12px;top:12px}
+ header:after{display:none}
+ .brand:after{margin-top:8px}
+}
+
+/* UNIVERS VISUEL — carnet éditorial vivant */
+:root{--wine:#702238;--wine2:#963f55;--cocoa:#493027;--brown:#76503e;--caramel:#bd8b62;--cream:#f8f0e6;--paper:#fffdf8;--dust:#dfc5bd;--ink:#392b2a}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% 8%,#fff9f0 0,transparent 28%),radial-gradient(ellipse at 90% 82%,#d9b8a8 0,transparent 30%),linear-gradient(135deg,#e7d8cb,#f4e9dc 48%,#ddc9bb)!important;color:var(--ink)!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:radial-gradient(#9b735f .55px,transparent .55px);background-size:7px 7px}
+body>*{position:relative;z-index:1}
+h1,h2,h3{color:var(--wine)!important;text-shadow:0 1px 0 #fff8}
+button,a,.card,.panel,.box,.tile,.section,.paper,.item{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+button,a{cursor:pointer}
+button:hover,a:hover{filter:saturate(1.13);transform:translateY(-2px)}
+button:active,a:active{transform:translateY(1px) scale(.985)}
+input,textarea,select{border:1px solid #d9c0b3!important;border-radius:12px!important;background:linear-gradient(145deg,#fffefa,#f8eee5)!important;color:#493027!important;box-shadow:inset 0 2px 4px #4930270b,0 1px 0 white!important;padding:11px!important}
+input:focus,textarea:focus,select:focus{outline:3px solid #963f5528!important;box-shadow:0 0 0 5px #963f5512!important}
+button{border-radius:13px!important}
+a{color:var(--wine)!important}
+.card,.panel,.box,.tile,.section,.paper,.item,.module,.feature,.goal,.recipe,.activity,.entry{
+ background:linear-gradient(145deg,#fffefa 0%,#fffaf3 55%,#f2e5da 100%)!important;
+ border:1px solid #dfc9bd!important;border-radius:17px 5px 17px 7px!important;
+ box-shadow:0 2px 3px #4930270a,0 10px 20px #49302713,0 22px 38px #4930270b,inset 0 1px white!important;
+}
+.card:hover,.panel:hover,.tile:hover,.module:hover,.feature:hover{transform:translateY(-4px) rotate(-.15deg);box-shadow:0 5px 8px #49302712,0 17px 28px #49302720!important}
+header,.top,.hero,.hero-copy{position:relative}
+.hero{overflow:hidden;border-radius:24px!important;box-shadow:0 8px 18px #49302719,0 24px 48px #49302718!important}
+.hero:after{content:"✧  ♡  ✿";position:absolute;right:22px;bottom:15px;color:#fff4e8;font-size:18px;letter-spacing:7px;text-shadow:0 2px 7px #392b2a88;pointer-events:none}
+img{filter:saturate(1.07) contrast(1.04)}
+img:not([src=""]){border-radius:13px}
+.planner-nav{
+ position:sticky;top:8px;z-index:50;margin:10px auto 18px;max-width:1380px;padding:9px 12px;
+ display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;
+ background:linear-gradient(135deg,#fffdf8ed,#f0e0d5ed);
+ border:1px solid #d8bcae;border-radius:18px;
+ box-shadow:0 5px 12px #49302714,0 14px 28px #49302713,inset 0 1px white;
+ backdrop-filter:blur(12px)
+}
+.planner-nav a{flex:0 0 auto;text-decoration:none!important;padding:9px 12px;border-radius:12px;font:12px/1.2 Georgia,serif;color:#57382f!important;display:flex;align-items:center;gap:6px}
+.planner-nav a:hover,.planner-nav a.current{background:linear-gradient(135deg,#702238,#8c354c);color:#fff!important;box-shadow:0 4px 10px #70223840}
+.planner-nav a span{font-size:16px}
+.planner-ornament{height:13px;margin:12px 0 18px;background:repeating-linear-gradient(90deg,transparent 0 7px,#b98d91 7px 8px,transparent 8px 14px);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);opacity:.7}
+.planner-tip{display:flex;align-items:center;gap:10px;padding:12px 15px;margin:14px 0;background:linear-gradient(120deg,#f3e5dc,#fffaf4);border:1px dashed #caa99b;border-left:4px solid var(--wine);border-radius:4px 14px 14px 4px;box-shadow:0 5px 12px #4930270d;font-size:13px;color:#674c43}
+.planner-tip b{color:var(--wine)}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+body.planner-ready main,body.planner-ready .page,body.planner-ready .wrap{animation:riseIn .55s ease both}
+.planner-nav a:first-child span{animation:softFloat 3s ease-in-out infinite}
+@media(max-width:700px){.planner-nav{margin:7px;padding:7px;gap:3px}.planner-nav a{padding:9px;font-size:11px}.planner-nav a span{font-size:15px}.planner-tip{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<div class="app"><aside><div class="brand">Mon Planner 2027 ♡<small>une année à mon rythme</small></div><nav><button>⌂ Accueil</button><button class="active">▦ Organisation</button><button>♧ Sport & activités</button><button>⌑ Études & avenir</button><button>✧ Lifestyle & self-care</button><button>♨ Mes repas & recettes</button><button>♡ Suivi médical</button><button>◎ Objectifs & projets</button><button>▤ Bilans & rétrospectives</button><button>▧ Vision Board 2027</button></nav></aside>
+<main><header><div><h1>Mon organisation</h1><p>Un peu d'ordre, beaucoup de douceur ♡</p></div><div class="date">Agenda 2027</div></header>
+<div class="tabs"><button class="active" data-view="week">Semaine</button><button data-view="day">Journée</button><button data-view="month">Mois</button><button data-view="year">Année</button></div>
+<div class="layout"><div class="paper"><div class="calendar-head"><button id="prev" aria-label="Mois précédent">‹</button><h2 id="monthtitle">Janvier 2027</h2><button id="today" title="Revenir à la date repère">Aujourd’hui</button><button id="next" aria-label="Mois suivant">›</button></div><div class="calendar" id="cal"></div><div class="legend"><span><i class="dot"></i>Événement</span><span>Choisis un jour pour afficher son programme.</span></div><div class="list"><h2 id="daytitle">Mes événements</h2><div id="events" class="empty">Aucun événement prévu pour cette date.</div></div></div>
+<div class="rightcol"><div class="paper"><h2>Ajouter un événement ✎</h2><div class="formgrid"><input id="title" placeholder="Nom de l'événement"><input id="date" type="date" value="2027-01-01"><input id="start" type="time" value="09:00"><input id="end" type="time" value="10:00"><select id="category"><option>Personnel</option><option>Études</option><option>Sport</option><option>Santé</option><option>Famille</option><option>Sortie</option></select><input id="place" placeholder="Lieu (facultatif)"><textarea id="desc" placeholder="Petite note (facultatif)"></textarea></div><div class="actions"><button class="action primary" id="save">Ajouter à mon agenda</button></div><div class="small">Prototype : les événements restent dans ce navigateur sur cet appareil.</div></div>
+<div class="paper"><h2>Mes tâches</h2><div id="tasks"></div><div class="task-add"><input id="tasktext" placeholder="Ajouter une tâche…"><button id="addtask">＋</button></div><div class="meter"><i id="progress"></i></div><div class="small" id="count">0 tâche terminée</div></div></div></div>
+<div class="viewhint">Les vues semaine, journée, mois et année sont prévues dans cette maquette ; le calendrier ci-dessus permet déjà de choisir une date et d'ajouter des événements.</div>
+</main></div>
+<script>
+let y=2027,m=0,selected='2027-01-01',events=JSON.parse(localStorage.getItem('org-events')||'[]'),tasks=JSON.parse(localStorage.getItem('org-tasks')||'[]');
+const months=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];const $=id=>document.getElementById(id);
+function dateKey(yy,mm,dd){return yy+'-'+String(mm+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0')}
+function draw(){ $('monthtitle').textContent=months[m]+' '+y;let first=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate(),el=$('cal');el.innerHTML=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(t=>'<b>'+t+'</b>').join('');for(let i=0;i<first;i++){let b=document.createElement('button');b.disabled=true;el.append(b)}for(let d=1;d<=total;d++){let key=dateKey(y,m,d),b=document.createElement('button');b.textContent=d;if(key===selected)b.classList.add('selected');if(events.some(e=>e.date===key))b.classList.add('has');if(key==='2027-01-01')b.classList.add('today');b.onclick=()=>{selected=key;$('date').value=key;draw();showEvents()};el.append(b)}showEvents()}
+function showEvents(){ $('daytitle').textContent='Agenda du '+selected;let list=events.filter(e=>e.date===selected).sort((a,b)=>a.start.localeCompare(b.start));$('events').innerHTML='';if(!list.length){$('events').className='empty';$('events').textContent='Aucun événement prévu pour cette date.';return}$('events').className='';list.forEach(e=>{let d=document.createElement('div');d.className='event';d.style.borderColor=e.color;d.innerHTML='<strong>'+escapeHtml(e.start)+' – '+escapeHtml(e.end)+' · '+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.category)+(e.place?' · '+escapeHtml(e.place):'')+(e.desc?' · '+escapeHtml(e.desc):'')+'</small>';let del=document.createElement('button');del.className='action';del.textContent='Supprimer';del.style.marginTop='7px';del.onclick=()=>{events=events.filter(x=>x.id!==e.id);persist();draw()};d.append(del);$('events').append(d)})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){localStorage.setItem('org-events',JSON.stringify(events));localStorage.setItem('org-tasks',JSON.stringify(tasks))}
+$('prev').onclick=()=>{m--;if(m<0){m=11;y--}draw()};$('next').onclick=()=>{m++;if(m>11){m=0;y++}draw()};$('today').onclick=()=>{selected='2027-01-01';y=2027;m=0;$('date').value=selected;draw()};
+$('save').onclick=()=>{let title=$('title').value.trim();if(!title){$('title').focus();return}let date=$('date').value||selected;let colors={Personnel:'#76283a',Études:'#8b6b91',Sport:'#6d8a78',Santé:'#b36a70',Famille:'#bd9560',Sortie:'#6e8299'};events.push({id:Date.now(),title,date,start:$('start').value,end:$('end').value,category:$('category').value,place:$('place').value,desc:$('desc').value,color:colors[$('category').value]||'#76283a'});selected=date;y=+date.slice(0,4);m=+date.slice(5,7)-1;persist();draw();$('title').value='';$('place').value='';$('desc').value=''};
+function drawTasks(){let el=$('tasks');el.innerHTML='';tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='task'+(t.done?' done':'');let c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>{tasks[i].done=c.checked;persist();drawTasks()};let txt=document.createTextNode(t.text);let del=document.createElement('button');del.textContent='×';del.style.cssText='margin-left:auto;border:0;background:transparent;color:#8b7774;font-size:18px';del.onclick=()=>{tasks.splice(i,1);persist();drawTasks()};l.append(c,txt,del);el.append(l)});let done=tasks.filter(t=>t.done).length;$('progress').style.width=(tasks.length?done/tasks.length*100:0)+'%';$('count').textContent=done+' tâche(s) terminée(s) sur '+tasks.length}
+$('addtask').onclick=()=>{let v=$('tasktext').value.trim();if(!v)return;tasks.push({text:v,done:false});$('tasktext').value='';persist();drawTasks()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+draw();drawTasks();
+</script>
+<script>
+document.body.classList.add('planner-ready');
+(function(){
+ const here=location.pathname.split('/').pop()||'index.html';
+ document.querySelectorAll('.planner-nav a').forEach(a=>{
+  const target=a.getAttribute('data-nav');
+  if((here==='index.html'&&target==='accueil.html')||here===target)a.classList.add('current');
+  a.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+   e.preventDefault();document.body.style.transition='opacity .16s ease,transform .16s ease';
+   document.body.style.opacity='.45';document.body.style.transform='translateY(4px)';
+   setTimeout(()=>location.href=a.href,150);
+  });
+ });
+ document.querySelectorAll('button').forEach(b=>{
+  if(!b.getAttribute('aria-label')&&!b.title&&b.textContent.trim().length<3)b.title='Appuie ici';
+ });
+})();
+</script>
+</html>

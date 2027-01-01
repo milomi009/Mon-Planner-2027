@@ -1,0 +1,94 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suivi médical — Planner 2027</title>
+<style>
+:root{--wine:#682033;--ink:#49363b;--cream:#fbf8f2;--line:#e6d8cf;--muted:#927d78}*{box-sizing:border-box}body{margin:0;background:#eee6de;color:var(--ink);font-family:Georgia,serif}.page{max-width:1080px;margin:auto;padding:28px;background:var(--cream);min-height:100vh}header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}h1{font-size:39px;font-weight:normal;color:var(--wine);margin:0}header p{font-style:italic;color:var(--muted);margin:7px 0}.stamp{background:var(--wine);color:#fff7ef;padding:10px 15px;border-radius:20px 4px 20px 4px;transform:rotate(2deg)}.intro{margin:23px 0;background:#f4e7e5;border-left:5px solid var(--wine);border-radius:4px 17px 17px 4px;padding:17px;font-style:italic}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.paper{background:#fffdf9;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 6px 16px #6820330b}.paper:nth-child(2){background:#fff7ed;border-radius:5px 20px 5px 20px}.paper:nth-child(3){background:#f5ecea;border-radius:20px 5px 20px 5px}.paper:nth-child(4){background:#fff;border:1px dashed #b78a8c;border-radius:5px 5px 22px 22px}.paper h2{color:var(--wine);font-weight:normal;font-size:23px;margin:0 0 10px}.muted{font:12px Arial;color:var(--muted);line-height:1.5}.field{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;margin:4px 0;background:white;font:13px Arial;color:var(--ink)}textarea.field{min-height:70px;resize:vertical}.btn{border:0;border-radius:19px;background:var(--wine);color:white;padding:10px 14px;font:13px Georgia;cursor:pointer}.entry{padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}.entry strong{color:var(--wine)}.entry small{display:block;color:var(--muted);font:11px Arial;margin-top:4px}.file{display:block;border:1px dashed #b78a8c;border-radius:12px;padding:14px;text-align:center;color:var(--wine);cursor:pointer;margin-top:8px;font-size:13px}.file input{display:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:7px}.privacy{margin-top:17px;background:#682033;color:#fff7ef;border-radius:4px 17px 4px 17px;padding:15px}.privacy strong{font-weight:normal}.privacy p{font:12px Arial;line-height:1.5;color:#f5dfe2}.empty{font-style:italic;color:var(--muted);font-size:13px;margin-top:9px}@media(max-width:680px){.page{padding:18px 13px}.grid{grid-template-columns:1fr}h1{font-size:33px}}
+
+/* UNIVERS VISUEL — carnet éditorial vivant */
+:root{--wine:#702238;--wine2:#963f55;--cocoa:#493027;--brown:#76503e;--caramel:#bd8b62;--cream:#f8f0e6;--paper:#fffdf8;--dust:#dfc5bd;--ink:#392b2a}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% 8%,#fff9f0 0,transparent 28%),radial-gradient(ellipse at 90% 82%,#d9b8a8 0,transparent 30%),linear-gradient(135deg,#e7d8cb,#f4e9dc 48%,#ddc9bb)!important;color:var(--ink)!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:radial-gradient(#9b735f .55px,transparent .55px);background-size:7px 7px}
+body>*{position:relative;z-index:1}
+h1,h2,h3{color:var(--wine)!important;text-shadow:0 1px 0 #fff8}
+button,a,.card,.panel,.box,.tile,.section,.paper,.item{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+button,a{cursor:pointer}
+button:hover,a:hover{filter:saturate(1.13);transform:translateY(-2px)}
+button:active,a:active{transform:translateY(1px) scale(.985)}
+input,textarea,select{border:1px solid #d9c0b3!important;border-radius:12px!important;background:linear-gradient(145deg,#fffefa,#f8eee5)!important;color:#493027!important;box-shadow:inset 0 2px 4px #4930270b,0 1px 0 white!important;padding:11px!important}
+input:focus,textarea:focus,select:focus{outline:3px solid #963f5528!important;box-shadow:0 0 0 5px #963f5512!important}
+button{border-radius:13px!important}
+a{color:var(--wine)!important}
+.card,.panel,.box,.tile,.section,.paper,.item,.module,.feature,.goal,.recipe,.activity,.entry{
+ background:linear-gradient(145deg,#fffefa 0%,#fffaf3 55%,#f2e5da 100%)!important;
+ border:1px solid #dfc9bd!important;border-radius:17px 5px 17px 7px!important;
+ box-shadow:0 2px 3px #4930270a,0 10px 20px #49302713,0 22px 38px #4930270b,inset 0 1px white!important;
+}
+.card:hover,.panel:hover,.tile:hover,.module:hover,.feature:hover{transform:translateY(-4px) rotate(-.15deg);box-shadow:0 5px 8px #49302712,0 17px 28px #49302720!important}
+header,.top,.hero,.hero-copy{position:relative}
+.hero{overflow:hidden;border-radius:24px!important;box-shadow:0 8px 18px #49302719,0 24px 48px #49302718!important}
+.hero:after{content:"✧  ♡  ✿";position:absolute;right:22px;bottom:15px;color:#fff4e8;font-size:18px;letter-spacing:7px;text-shadow:0 2px 7px #392b2a88;pointer-events:none}
+img{filter:saturate(1.07) contrast(1.04)}
+img:not([src=""]){border-radius:13px}
+.planner-nav{
+ position:sticky;top:8px;z-index:50;margin:10px auto 18px;max-width:1380px;padding:9px 12px;
+ display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;
+ background:linear-gradient(135deg,#fffdf8ed,#f0e0d5ed);
+ border:1px solid #d8bcae;border-radius:18px;
+ box-shadow:0 5px 12px #49302714,0 14px 28px #49302713,inset 0 1px white;
+ backdrop-filter:blur(12px)
+}
+.planner-nav a{flex:0 0 auto;text-decoration:none!important;padding:9px 12px;border-radius:12px;font:12px/1.2 Georgia,serif;color:#57382f!important;display:flex;align-items:center;gap:6px}
+.planner-nav a:hover,.planner-nav a.current{background:linear-gradient(135deg,#702238,#8c354c);color:#fff!important;box-shadow:0 4px 10px #70223840}
+.planner-nav a span{font-size:16px}
+.planner-ornament{height:13px;margin:12px 0 18px;background:repeating-linear-gradient(90deg,transparent 0 7px,#b98d91 7px 8px,transparent 8px 14px);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);opacity:.7}
+.planner-tip{display:flex;align-items:center;gap:10px;padding:12px 15px;margin:14px 0;background:linear-gradient(120deg,#f3e5dc,#fffaf4);border:1px dashed #caa99b;border-left:4px solid var(--wine);border-radius:4px 14px 14px 4px;box-shadow:0 5px 12px #4930270d;font-size:13px;color:#674c43}
+.planner-tip b{color:var(--wine)}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+body.planner-ready main,body.planner-ready .page,body.planner-ready .wrap{animation:riseIn .55s ease both}
+.planner-nav a:first-child span{animation:softFloat 3s ease-in-out infinite}
+@media(max-width:700px){.planner-nav{margin:7px;padding:7px;gap:3px}.planner-nav a{padding:9px;font-size:11px}.planner-nav a span{font-size:15px}.planner-tip{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<div class="page"><header><div><h1>Mon suivi médical</h1><p>Un espace personnel pour garder mes informations importantes ♡</p></div><div class="stamp">07 · Prendre soin de moi</div></header>
+<div class="intro">Un carnet pour retrouver facilement mes rendez-vous, les informations données par les professionnels de santé et les documents utiles.</div>
+<div class="grid">
+<section class="paper"><h2>Mes rendez-vous ✎</h2><div class="muted">Garde une trace des prochains rendez-vous et des questions à poser.</div><input class="field" id="apptname" placeholder="Professionnel ou motif"><div class="two"><input class="field" id="apptdate" type="date"><input class="field" id="appttime" type="time"></div><input class="field" id="apptplace" placeholder="Lieu (facultatif)"><textarea class="field" id="apptnote" placeholder="Questions ou notes à préparer"></textarea><button class="btn" onclick="addAppt()">＋ Ajouter le rendez-vous</button><div id="appointments"></div></section>
+<section class="paper"><h2>Mes traitements</h2><div class="muted">Un pense-bête pour retrouver les consignes prescrites. Ne modifie jamais un traitement sans avis médical.</div><input class="field" id="medname" placeholder="Nom du traitement (si souhaité)"><input class="field" id="medinstructions" placeholder="Consignes données par le professionnel"><button class="btn" onclick="addMed()">＋ Ajouter une note</button><div id="meds"></div></section>
+<section class="paper"><h2>Mes documents</h2><div class="muted">Liste les documents importants à retrouver : ordonnances, résultats, courriers, etc.</div><input class="field" id="docname" placeholder="Nom du document"><input class="field" id="docdate" type="date"><button class="btn" onclick="addDoc()">＋ Ajouter à ma liste</button><div id="docs"></div><label class="file">Choisir un fichier depuis mon appareil<input type="file" id="docfile" multiple onchange="showFiles()"></label><div id="filenames" class="muted"></div></section>
+<section class="paper"><h2>Mes notes personnelles ♡</h2><div class="muted">Un espace libre pour noter des questions, des observations ou des informations à partager lors d'un rendez-vous.</div><input class="field" id="notetitle" placeholder="Titre de ma note"><textarea class="field" id="notebody" placeholder="Écrire une note…"></textarea><button class="btn" onclick="addNote()">Enregistrer</button><div id="notes"></div></section>
+</div>
+<div class="privacy"><strong>🔒 Petit rappel de confidentialité</strong><p>Cette maquette conserve les notes dans le stockage local de ce navigateur. Elle n'est pas chiffrée, ne synchronise rien et ne remplace pas un dossier médical sécurisé. Évite d'y inscrire des informations très sensibles sur un appareil partagé.</p></div>
+<p class="muted" style="margin-top:15px">Prototype interactif · Les rendez-vous, notes et listes sont enregistrés localement sur cet appareil.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);let db=JSON.parse(localStorage.getItem('planner-health')||'{"appointments":[],"meds":[],"docs":[],"notes":[]}');
+function save(){localStorage.setItem('planner-health',JSON.stringify(db))}
+function entry(target,title,detail,remove){let d=document.createElement('div');d.className='entry';let b=document.createElement('strong');b.textContent=title;let s=document.createElement('small');s.textContent=detail||'';let x=document.createElement('button');x.className='btn';x.style.cssText='padding:4px 9px;margin-top:7px;background:#eadbd7;color:#682033';x.textContent='Supprimer';x.onclick=remove;d.append(b,s,x);$(target).append(d)}
+function render(){['appointments','meds','docs','notes'].forEach(id=>$(id).innerHTML='');if(!db.appointments.length)$('appointments').innerHTML='<div class="empty">Aucun rendez-vous ajouté.</div>';db.appointments.forEach((a,i)=>entry('appointments',a.name,[a.date,a.time,a.place,a.note].filter(Boolean).join(' · '),()=>{db.appointments.splice(i,1);save();render()}));if(!db.meds.length)$('meds').innerHTML='<div class="empty">Aucune note de traitement.</div>';db.meds.forEach((a,i)=>entry('meds',a.name,a.instructions,()=>{db.meds.splice(i,1);save();render()}));if(!db.docs.length)$('docs').innerHTML='<div class="empty">Aucun document répertorié.</div>';db.docs.forEach((a,i)=>entry('docs',a.name,a.date,()=>{db.docs.splice(i,1);save();render()}));if(!db.notes.length)$('notes').innerHTML='<div class="empty">Ton espace de notes est vide.</div>';db.notes.forEach((a,i)=>entry('notes',a.title,a.body,()=>{db.notes.splice(i,1);save();render()}))}
+function addAppt(){let name=$('apptname').value.trim();if(!name)return;db.appointments.push({name,date:$('apptdate').value,time:$('appttime').value,place:$('apptplace').value,note:$('apptnote').value});save();['apptname','apptdate','appttime','apptplace','apptnote'].forEach(id=>$(id).value='');render()}
+function addMed(){let name=$('medname').value.trim();if(!name)return;db.meds.push({name,instructions:$('medinstructions').value});save();$('medname').value='';$('medinstructions').value='';render()}
+function addDoc(){let name=$('docname').value.trim();if(!name)return;db.docs.push({name,date:$('docdate').value});save();$('docname').value='';$('docdate').value='';render()}
+function addNote(){let title=$('notetitle').value.trim(),body=$('notebody').value.trim();if(!title&&!body)return;db.notes.unshift({title:title||'Note',body});save();$('notetitle').value='';$('notebody').value='';render()}
+function showFiles(){$('filenames').textContent=[...$('docfile').files].map(f=>'• '+f.name).join(' · ')}
+render();
+</script>
+<script>
+document.body.classList.add('planner-ready');
+(function(){
+ const here=location.pathname.split('/').pop()||'index.html';
+ document.querySelectorAll('.planner-nav a').forEach(a=>{
+  const target=a.getAttribute('data-nav');
+  if((here==='index.html'&&target==='accueil.html')||here===target)a.classList.add('current');
+  a.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+   e.preventDefault();document.body.style.transition='opacity .16s ease,transform .16s ease';
+   document.body.style.opacity='.45';document.body.style.transform='translateY(4px)';
+   setTimeout(()=>location.href=a.href,150);
+  });
+ });
+ document.querySelectorAll('button').forEach(b=>{
+  if(!b.getAttribute('aria-label')&&!b.title&&b.textContent.trim().length<3)b.title='Appuie ici';
+ });
+})();
+</script>
+</html>
