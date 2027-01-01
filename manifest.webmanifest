@@ -1,0 +1,9 @@
+{
+  "name": "Mon Planner 2027",
+  "short_name": "Planner 2027",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f0e5",
+  "theme_color": "#682033",
+  "icons": []
+}
